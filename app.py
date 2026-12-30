@@ -4,8 +4,6 @@ from twilio.twiml.voice_response import VoiceResponse, Gather
 
 from feedback import transcribe_audio, provide_feedback
 
-# import azure.cognitiveservices.speech as speechsdk
-
 app = Flask(__name__)
 
 load_dotenv()
@@ -66,9 +64,6 @@ def handle_recording():
     for result in recognition_results:
         transcript += result.alternatives[0].transcript
 
-    # chat_response = asyncio.run(chat_with_gpt(transcript, language, choice))
-
-    # response.record(max_length=30, action=f"/handle-recording?lang={language}")
     feedback = provide_feedback(recognition_results)
     response.say(f"Here is your feedback so far... {feedback}")
 
@@ -100,41 +95,3 @@ def record():
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-
-
-# def translate_message(target, message):
-#     translate_client = translate.Client()
-#     result = translate_client.translate(message, target_language=target)
-#     return result["translatedText"]
-
-# @app.route("/call-waiting", methods=["GET", "POST"])
-# def call_waiting():
-#     response = VoiceResponse()
-#     response.say("Please wait while we process your recording...")
-#     response.play("https://demo.twilio.com/docs/classic.mp3")
-
-#     return str(response)
-
-# async def chat_with_gpt(user_input, language, choice):
-#     client = AsyncOpenAI()
-
-#     chat_completion = await client.chat.completions.create(
-#         model="gpt-4o-mini",
-#         messages=[
-#             {
-#                 "role": "system",
-#                 "content": f"You are a helpful Language Learning Assistant. Please provide engaging but concise responses in {language}"
-#             },
-#             {
-#                 "role": "assistant",
-#                 "content": language_mapping.get(choice, {}).get("initial_promt")
-#             },
-#             {
-#                 "role": "user",
-#                 "content": user_input
-#             }
-#         ]
-#     )
-
-#     return chat_completion.choices[0].message.content
