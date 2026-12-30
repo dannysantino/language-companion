@@ -107,11 +107,10 @@ Call the configured Twilio number, choose a language by pressing `1`, `2`, or `3
 ## Project structure
 
 ```text
-app.py        Flask routes and TwiML call flow
-feedback.py   Twilio recording download, GCS upload,
-              Google transcription, and feedback heuristics
-requirements.txt
-              Python dependencies
+app.py              Flask routes and TwiML call flow
+feedback.py         Twilio recording download, GCS upload,
+                    Google transcription, and feedback heuristics
+requirements.txt    Python dependencies
 ```
 
 ## Configuration
