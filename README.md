@@ -86,13 +86,13 @@ TWILIO_AUTH_TOKEN=your_auth_token
 python app.py
 ```
 
-The development server listens on `http://127.0.0.1:5000`. Twilio must reach it over a public HTTPS URL. For local development, start a tunnel such as ngrok:
+The development server listens on `http://127.0.0.1:5000`. Twilio must reach it over a public HTTPS URL. For local development, follow the [ngrok quick start](https://ngrok.com/docs/start) to start a tunnel:
 
 ```bash
 ngrok http 5000
 ```
 
-Configure the voice webhook for your Twilio phone number to:
+Configure the voice webhook for your Twilio phone number as described in [Configure Twilio Webhooks](https://www.twilio.com/en-us/blog/developers/community/python-programmable-voice-language-learning-speech-recognition-app#configure-twilio-webhooks):
 
 ```text
 https://YOUR_PUBLIC_HOST/gather
